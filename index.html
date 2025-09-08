@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Intelligent Spam Classifier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+  <!-- Top bar -->
+  <header class="bar">
+    <div class="brand">📩 Intelligent Spam Classifier</div>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+  </header>
+
+  <!-- Centered main content -->
+  <main id="app" class="shell">
+    <section class="card">
+      <!-- Spam Detection Form -->
+      <form id="clsForm" method="POST" action="/" autocomplete="off" novalidate>
+        <label class="sr-only" for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Type or paste your message…"
+          aria-describedby="counter"
+          maxlength="500"
+        ></textarea>
+
+        <div class="row">
+          <div id="counter" class="muted">0 / 500</div>
+          <div class="cluster">
+            <button type="button" class="btn subtle" id="exHam">Ham</button>
+            <button type="button" class="btn subtle" id="exSpam">Spam</button>
+            <button type="submit" class="btn primary" id="checkBtn">Check</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Result area will show below form -->
+      <div id="result" class="result-box">
+        {% if prediction %}
+          <h3>Prediction Result</h3>
+          <p><strong>Message:</strong> {{ message }}</p>
+          <p><strong>Prediction:</strong> <span class="{{ prediction|lower }}">{{ prediction }}</span></p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
